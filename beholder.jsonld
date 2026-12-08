@@ -1,0 +1,261 @@
+{
+  "@context": {
+    "beholder": "https://w3id.org/beholder/cbrn#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "schema": "https://schema.org/",
+    "vs": "http://www.w3.org/2003/06/sw-vocab-status/ns#"
+  },
+  "@graph": [
+    {
+      "@id": "https://w3id.org/beholder/cbrn",
+      "@type": "owl:Ontology",
+      "rdfs:label": "BEHOLDER data model terms (draft)",
+      "rdfs:comment": "Draft of the terms defined by the BEHOLDER data model, prepared by IDEAS Science for MoxyZcan until the BEHOLDER consortium publishes the vocabulary. Term IRIs are https://w3id.org/beholder/cbrn# plus the term name.",
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:operationalStatus",
+      "@type": "rdf:Property",
+      "rdfs:label": "operational status",
+      "skos:notation": "operationalStatus",
+      "rdfs:comment": "Operational status of a sensor node: OPERATIONAL, DEGRADED, MAINTENANCE, FAULT or OFFLINE. Mandatory attribute of the sensor node in the BEHOLDER data model.",
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing",
+      "skos:closeMatch": {
+        "@id": "https://smartdatamodels.org/dataModel.Device/deviceState"
+      }
+    },
+    {
+      "@id": "beholder:calibrationStatus",
+      "@type": "rdf:Property",
+      "rdfs:label": "calibration status",
+      "skos:notation": "calibrationStatus",
+      "rdfs:comment": "Calibration status of a detector channel: VALID, DUE, EXPIRED or UNKNOWN, with the date of the last calibration as a sub-property. Mandatory attribute of the detector channel in the BEHOLDER data model.",
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:descriptor",
+      "@type": "rdf:Property",
+      "rdfs:label": "descriptor",
+      "skos:notation": "descriptor",
+      "rdfs:comment": "Reference (URI) to the device descriptor: the published JSON-LD document that declares the attributes of the device model. Mandatory attribute of the sensor node in the BEHOLDER data model.",
+      "schema:rangeIncludes": {
+        "@id": "schema:URL"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:messageType",
+      "@type": "rdf:Property",
+      "rdfs:label": "message type",
+      "skos:notation": "messageType",
+      "rdfs:comment": "Kind of message in the MQTT binding of the BEHOLDER data model: observation, result, alarm, health, trace, descriptor or command; also proposed as the last topic level.",
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:sequenceNumber",
+      "@type": "rdf:Property",
+      "rdfs:label": "sequence number",
+      "skos:notation": "sequenceNumber",
+      "rdfs:comment": "Monotonic sequence number of the messages of a node, for loss and replay detection. The BEHOLDER data model requires a sequence number or a timestamp.",
+      "schema:rangeIncludes": {
+        "@id": "schema:Integer"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:selfTestResult",
+      "@type": "rdf:Property",
+      "rdfs:label": "self-test result",
+      "skos:notation": "selfTestResult",
+      "rdfs:comment": "Result of the self-test of a node, part of the device health information recommended by the BEHOLDER data model.",
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:processingLevel",
+      "@type": "rdf:Property",
+      "rdfs:label": "processing level",
+      "skos:notation": "processingLevel",
+      "rdfs:comment": "How far a value is processed from the native signal of the channel: CALIBRATED (converted from the native signal by calibration) or INFERRED (estimated by an algorithm); native values may omit it. Descriptors may also use NATIVE and NOT_APPLICABLE (proposed additions to the BEHOLDER data model).",
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:featureOfInterest",
+      "@type": "rdf:Property",
+      "rdfs:label": "feature of interest",
+      "skos:notation": "featureOfInterest",
+      "rdfs:comment": "What a field value describes: the environment, the sample or the device itself. Required for every attribute of a device descriptor in the BEHOLDER data model.",
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:concentrationBasis",
+      "@type": "rdf:Property",
+      "rdfs:label": "concentration basis",
+      "skos:notation": "concentrationBasis",
+      "rdfs:comment": "Basis of a concentration value: VOLUME_FRACTION, MASS_CONCENTRATION, NUMBER_CONCENTRATION or SURFACE_DENSITY.",
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:referenceSubstance",
+      "@type": "rdf:Property",
+      "rdfs:label": "reference substance",
+      "skos:notation": "referenceSubstance",
+      "rdfs:comment": "The calibration substance a concentration is expressed relative to, for example isobutylene for a photoionisation reading.",
+      "schema:rangeIncludes": {
+        "@id": "schema:Thing"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:integrationTime",
+      "@type": "rdf:Property",
+      "rdfs:label": "integration time",
+      "skos:notation": "integrationTime",
+      "rdfs:comment": "Time over which a channel collects one value, with its unit. Part of the timing profile of a detector channel.",
+      "schema:rangeIncludes": {
+        "@id": "schema:QuantitativeValue"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:resultInterval",
+      "@type": "rdf:Property",
+      "rdfs:label": "result interval",
+      "skos:notation": "resultInterval",
+      "rdfs:comment": "Typical time between two results of a detector channel, with its unit. Part of the timing profile of a detector channel.",
+      "schema:rangeIncludes": {
+        "@id": "schema:QuantitativeValue"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:methodFamily",
+      "@type": "rdf:Property",
+      "rdfs:label": "method family",
+      "skos:notation": "methodFamily",
+      "rdfs:comment": "Measuring principle of a detector channel, as an IRI of a method vocabulary.",
+      "schema:rangeIncludes": {
+        "@id": "schema:URL"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:maxResultLevel",
+      "@type": "rdf:Property",
+      "rdfs:label": "maximum result level",
+      "skos:notation": "maxResultLevel",
+      "rdfs:comment": "Highest result level a detector channel can support: DETECTION, CLASSIFICATION or IDENTIFICATION.",
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:nativeObservable",
+      "@type": "rdf:Property",
+      "rdfs:label": "native observable",
+      "skos:notation": "nativeObservable",
+      "rdfs:comment": "What a detector channel physically measures, for example a pulse-height spectrum or ion current versus drift time.",
+      "schema:rangeIncludes": {
+        "@id": "schema:Thing"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:scoreSemantics",
+      "@type": "rdf:Property",
+      "rdfs:label": "score semantics",
+      "skos:notation": "scoreSemantics",
+      "rdfs:comment": "Meaning of the scores of a result: PROBABILITY, LIBRARY_MATCH, LIKELIHOOD_RATIO, SIGNAL_TO_THRESHOLD or QUANTIFICATION_CYCLE.",
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    },
+    {
+      "@id": "beholder:traceKind",
+      "@type": "rdf:Property",
+      "rdfs:label": "trace kind",
+      "skos:notation": "traceKind",
+      "rdfs:comment": "Kind of a signal trace: for example a one-dimensional spectrum or response vector, or a two-dimensional image.",
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/beholder/cbrn"
+      },
+      "vs:term_status": "testing"
+    }
+  ]
+}
